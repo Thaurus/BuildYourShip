@@ -83,14 +83,12 @@ Features not built yet (roughly by priority):
       ambience and music per zone/drydock. Cannon, explosion and thunder use Roblox's built-in
       Explosion sound; splash, crash, rowing and UI use built-in `rbxasset://sounds/...` files.
       Paste Creator Store audio ids for proper cannon, wave, crash and music sounds.
-- [ ] **Mobile / gamepad controls** for build mode (rotate, delete, select), broadside (F),
-      drop crate (G) and the I/B/H/C hotkeys. Only on-screen HUD buttons work on touch.
+- [ ] Gamepad navigation of menus relies on Roblox's default GUI selection; panels
+      have no custom gamepad focus order or button prompts.
 - [ ] **Gamepass IDs**: `Config.GAMEPASSES` all have `Id = 0` ("coming soon") until the
       passes are created on the Creator Dashboard.
-- [ ] Oars don't animate while rowing (only a splash sound plays).
 - [ ] Villagers only walk between fixed points (no pathfinding, no animations, no dialogue).
-- [ ] No reward/content for the 4th era yet beyond Diesel Motor and Steel Hull
-      (no 4th zone; Tier 4 parts are just stronger).
+- [ ] No 5th era: after the Abyssal Expanse there is no further progression yet.
 - [ ] Delivery contracts / timed jobs from traders.
 - [ ] Ship customisation: names, hull paint, sail colours (good for cosmetics).
 - [ ] Gangway in the drydock (players reach the deck only via "Board" teleport).
@@ -99,8 +97,9 @@ Features not built yet (roughly by priority):
 - [ ] Localisation (e.g. German), developer products, analytics.
 - [ ] Custom meshes/textures (optional; procedural parts are used now).
 
-Done recently: sound system, ramming / running aground, safe zones at every island,
-villages on every island, sea zones with rowing → sailing → steam eras and tier unlocks.
+Done recently: gamepad + touch controls (ContextActionService), animated oars,
+4th zone (Abyssal Expanse, Pearl Reach, steel dreadnought pirates), CI checks,
+sound system, ramming, safe zones, villages, sea zones with eras and tier unlocks.
 
 ## What is not working / known issues
 
@@ -140,3 +139,9 @@ Nothing below has been confirmed in Studio; these are risks or known gaps.
 - [ ] If the harbour runs out of free mooring spots, ships are placed at random
       further out to sea (may overlap).
 - [ ] `rokit.toml` pins Rojo 7.4.4; adjust if that version isn't available.
+- [ ] Touch-button positions (`SetPosition` in InputController / BuildController) are
+      guesses and may overlap the jump button or thumbstick on some screens.
+- [ ] Oar animation uses `Motor6D.Transform` on joints inside a physics assembly owned by
+      the captain; it should be visual only, but this is unverified.
+- [ ] The ocean is now 5600 studs wide; generating that much terrain water may make
+      server start noticeably slower.

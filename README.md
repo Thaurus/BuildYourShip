@@ -35,12 +35,26 @@ progressing means redesigning:
 | Sheltered Bay (start) | Rowing | anything seaworthy (you start with a rowing boat) |
 | Open Sea | Sailing | a sail, a keel, 10+ waterline hull, 7+ long |
 | Far Reaches | Steam | an engine, 4 iron/steel waterline plates, 2 keels, 16+ hull, 9+ long |
+| Abyssal Expanse | Motor | a diesel motor, 6 steel waterline plates, 3 keels, 24+ hull, 11+ long |
 
 A ship that isn't rated for a zone is pushed back by the rough water (and told
 what's missing). Rougher zones have bigger waves, storms and pirates (ironclads
 in the Far Reaches). Modern parts unlock as you **discover islands**:
 Palm Cove teaches sailing, Ironrock / Spice Atoll teach steam and iron,
 Frostpeak / Cinder Isle unlock diesel motors and steel hulls.
+
+### Controls
+
+| Action | Keyboard | Gamepad | Touch |
+| --- | --- | --- | --- |
+| Board / take the helm | H | D-pad ↑ | HUD button |
+| Drydock / launch | B | D-pad → | HUD button |
+| Items & crafting | I | D-pad ← | HUD button |
+| Crew | C | D-pad ↓ | HUD button |
+| Broadside | F | R2 | "Fire" button (at sea) |
+| Drop crate | G | B | "Drop" button (carrying) |
+| Build: place | click | R2 (crosshair) | tap |
+| Build: rotate / delete / next block | R / X / Z,V | Y / X / L1,R1 | buttons |
 
 ### Villages, safe zones, ramming and sound
 - Every island has a village in its own style (harbour plaster, tropical stilt
@@ -123,6 +137,7 @@ Create the passes on the Creator Dashboard and paste their IDs into
 | 🌶️ Spice Atoll (open sea) | palms, flax | 🌶️ Spices | 🐟 Fish, 🛠️ Tools, 🏺 Pottery, 🧣 Furs |
 | ❄️ Frostpeak (far reaches) | snowy pines, iron ore | 🧣 Furs | 🌶️ Spices, ☕ Coffee, 🍍 Fruit, 🛢️ Oil |
 | 🌋 Cinder Isle (far reaches) | iron ore | 🛢️ Lamp Oil | 🧣 Furs, 🛠️ Tools, 🌶️ Spices, 🐟 Fish |
+| 🦪 Pearl Reach (abyssal expanse) | palms, flax, iron ore | 🦪 Black Pearls | 🛢️ Oil, 🧣 Furs, 🛠️ Tools, ☕ Coffee |
 
 ## Running it
 
