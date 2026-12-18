@@ -1,6 +1,7 @@
 -- Sea zones are rings around Port Haven. Each needs a more advanced ship:
 -- you start rowing in the Sheltered Bay, need a proper sailing ship for the
--- Open Sea, and a steam/motor ship with iron plating for the Far Reaches.
+-- Open Sea, a steam/motor ship with iron plating for the Far Reaches, and a
+-- steel-hulled motor ship for the Abyssal Expanse at the edge of the world.
 -- A ship that isn't rated for a zone is pushed back by the rough water.
 
 local Islands = require(script.Parent.Islands)
@@ -14,6 +15,7 @@ Zones.Defs = {
 	{
 		Name = "Sheltered Bay",
 		Era = "Rowing",
+		Summary = "anything seaworthy",
 		Outer = 650,
 		Swell = 1,
 		Waves = 0.35,
@@ -24,6 +26,7 @@ Zones.Defs = {
 	{
 		Name = "Open Sea",
 		Era = "Sailing",
+		Summary = "a sailing ship: sail, keel, 10+ hull, 7+ long",
 		Outer = 1300,
 		Swell = 1.8,
 		Waves = 0.65,
@@ -39,7 +42,8 @@ Zones.Defs = {
 	{
 		Name = "Far Reaches",
 		Era = "Steam",
-		Outer = math.huge,
+		Summary = "steam & iron: engine, 4 iron plates, 2 keels, 16+ hull, 9+ long",
+		Outer = 1900,
 		Swell = 2.6,
 		Waves = 0.95,
 		Requirements = function(m): { Rule }
@@ -49,6 +53,23 @@ Zones.Defs = {
 				{ Text = `Two keels ({m.Keels}/2)`, Ok = m.Keels >= 2 },
 				{ Text = `Waterline hull of 16+ ({m.Waterline})`, Ok = m.Waterline >= 16 },
 				{ Text = `9+ blocks long ({m.Length})`, Ok = m.Length >= 9 },
+			}
+		end,
+	},
+	{
+		Name = "Abyssal Expanse",
+		Era = "Motor",
+		Summary = "a motor ship: diesel motor, 6 steel plates, 3 keels, 24+ hull, 11+ long",
+		Outer = math.huge,
+		Swell = 3.2,
+		Waves = 1,
+		Requirements = function(m): { Rule }
+			return {
+				{ Text = "A diesel motor", Ok = m.Motors >= 1 },
+				{ Text = `Steel waterline plates ({m.SteelWaterline}/6)`, Ok = m.SteelWaterline >= 6 },
+				{ Text = `Three keels ({m.Keels}/3)`, Ok = m.Keels >= 3 },
+				{ Text = `Waterline hull of 24+ ({m.Waterline})`, Ok = m.Waterline >= 24 },
+				{ Text = `11+ blocks long ({m.Length})`, Ok = m.Length >= 11 },
 			}
 		end,
 	},

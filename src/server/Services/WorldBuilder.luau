@@ -1007,10 +1007,7 @@ local function makeZoneMarkers()
 	folder.Name = "ZoneMarkers"
 	folder.Parent = worldFolder
 	local home = Islands.Get("PortHaven").Position
-	local signs = {
-		[1] = "Open Sea ahead — needs a sailing ship (sail, keel, 10+ hull, 7+ long)",
-		[2] = "Far Reaches ahead — needs steam & iron (engine, 4 iron plates, 2 keels, 16+ hull, 9+ long)",
-	}
+	local colours = { Palette.Orange, Palette.Purple, Palette.Red }
 	for index = 1, #Zones.Defs - 1 do
 		local radius = Zones.Get(index).Outer
 		local count = math.floor(2 * math.pi * radius / 170)
@@ -1018,10 +1015,11 @@ local function makeZoneMarkers()
 			local a = i / count * math.pi * 2
 			local pos = home + Vector3.new(math.cos(a), 0, math.sin(a)) * radius
 			if not Islands.IsSafe(pos) and groundAt(pos.X, pos.Z) < -10 then
-				local buoy = makeBuoy(folder, pos, if index == 1 then Palette.Orange else Palette.Purple, false)
+				local buoy = makeBuoy(folder, pos, colours[index] or Palette.Red, false)
 				if i % 4 == 0 then
 					local sign = newPart(buoy, { Name = "Sign", Size = Vector3.new(1, 1, 1), CFrame = CFrame.new(pos + Vector3.new(0, 8, 0)), Transparency = 1, CanCollide = false })
-					comicBillboard(sign, `⚠️ {Zones.Get(index + 1).Name}`, signs[index], 0, 350)
+					local nextZone = Zones.Get(index + 1)
+					comicBillboard(sign, `⚠️ {nextZone.Name}`, `ahead — needs {nextZone.Summary}`, 0, 350)
 				end
 			end
 		end

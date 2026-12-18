@@ -2,7 +2,8 @@
 -- turn to bring their broadside to bear and fire. Sinking one pays a bounty
 -- to everyone who damaged it and spills its loot crates into the water.
 -- Pirates never enter safe waters around islands and never sail in the
--- Sheltered Bay; the Far Reaches have armoured ironclads.
+-- Sheltered Bay; the Far Reaches have armoured ironclads and the Abyssal
+-- Expanse steel dreadnoughts.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -89,6 +90,36 @@ local function ironclad()
 	return bp
 end
 
+-- Steel motor warship for the Abyssal Expanse
+local function dreadnought()
+	local bp = {}
+	local function add(t, x, y, z, r)
+		table.insert(bp, { t = t, x = x, y = y, z = z, r = r or 0 })
+	end
+	for x = -2, 2 do
+		add(if x == 0 then "Ram" else "Bow", x, 0, -6)
+		for z = -5, 5 do
+			add("SteelHull", x, 0, z)
+		end
+	end
+	add("Stern", 0, 0, 6)
+	add("Rudder", 0, 0, 7)
+	for z = -4, 4 do
+		add("Keel", 0, -1, z)
+	end
+	add("Helm", 0, 1, 5)
+	add("DieselMotor", 0, 1, 3)
+	add("DieselMotor", 0, 1, -3)
+	for _, z in { -4, -2, 0, 2 } do
+		add("Cannon", -2, 1, z, 1)
+		add("Cannon", 2, 1, z, 3)
+	end
+	add("CargoHold", -1, 1, 5)
+	add("CargoHold", 1, 1, 5)
+	add("Flag", 0, 1, -5)
+	return bp
+end
+
 local function lootHolds(keys)
 	local holds = {}
 	for _, key in keys do
@@ -135,17 +166,25 @@ local function randomSeaPoint(minFromPlayers: number, zone: number): Vector3?
 end
 
 local function spawnPirate()
-	local zone = if rng:NextNumber() < 0.65 then 2 else 3
+	local roll = rng:NextNumber()
+	local zone = if roll < 0.5 then 2 elseif roll < 0.8 then 3 else 4
 	local pos = randomSeaPoint(450, zone)
 	if not pos then
 		return
 	end
 	local cf = CFrame.lookAt(pos, pos + Vector3.new(rng:NextNumber(-1, 1), 0, rng:NextNumber(-1, 1)))
-	local armoured = zone == 3
-	local ship = S.ShipService.SpawnNPC(if armoured then ironclad() else sloop(), cf, {
-		Name = (if armoured then "⚙️ " else "") .. NAMES[rng:NextInteger(1, #NAMES)],
+	local blueprint, prefix, holdKeys
+	if zone == 4 then
+		blueprint, prefix, holdKeys = dreadnought(), "🛳️ ", { "-1,1,5", "1,1,5" }
+	elseif zone == 3 then
+		blueprint, prefix, holdKeys = ironclad(), "⚙️ ", { "-1,1,3", "1,1,3" }
+	else
+		blueprint, prefix, holdKeys = sloop(), "", { "-1,1,2", "1,1,2" }
+	end
+	local ship = S.ShipService.SpawnNPC(blueprint, cf, {
+		Name = prefix .. NAMES[rng:NextInteger(1, #NAMES)],
 		Style = "Pirate",
-		Holds = lootHolds(if armoured then { "-1,1,3", "1,1,3" } else { "-1,1,2", "1,1,2" }),
+		Holds = lootHolds(holdKeys),
 	})
 	ship.PirateZone = zone
 	ship.Patrol = randomSeaPoint(0, zone) or pos
@@ -247,7 +286,7 @@ local function onSunk(ship)
 	end
 	for player, amount in ship.DamageBy do
 		if player.Parent == Players then
-			local bounty = Config.PIRATE_REWARD * (if ship.PirateZone == 3 then 3 else 1)
+			local bounty = Config.PIRATE_REWARD * (if ship.PirateZone == 4 then 6 elseif ship.PirateZone == 3 then 3 else 1)
 			local share = math.max(10, math.floor(bounty * amount / math.max(total, 1)))
 			S.InventoryService.AddGold(player, share)
 			S.StateService.Notify(player, `☠️ Pirates sunk! Bounty: {share}g. Grab the floating loot!`, "good")

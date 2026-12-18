@@ -245,12 +245,15 @@ function ShipGrid.Metrics(blueprint)
 	end
 
 	local minX, maxX, minZ, maxZ = math.huge, -math.huge, math.huge, -math.huge
-	local metal = 0
+	local metal, steel = 0, 0
 	for _, e in waterline do
 		minX, maxX = math.min(minX, e.x), math.max(maxX, e.x)
 		minZ, maxZ = math.min(minZ, e.z), math.max(maxZ, e.z)
 		if Items.MetalHulls[e.t] then
 			metal += 1
+		end
+		if e.t == "SteelHull" then
+			steel += 1
 		end
 	end
 
@@ -285,6 +288,8 @@ function ShipGrid.Metrics(blueprint)
 		Thrust = thrust,
 		Waterline = #waterline,
 		MetalWaterline = metal,
+		SteelWaterline = steel,
+		Motors = counts.DieselMotor or 0,
 		Length = if #waterline > 0 then maxZ - minZ + 1 else 0,
 		Width = if #waterline > 0 then maxX - minX + 1 else 0,
 		BowOk = bowOk and bowCentre,

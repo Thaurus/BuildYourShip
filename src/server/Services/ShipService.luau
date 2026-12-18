@@ -223,15 +223,29 @@ local function weldBlock(ship, entry)
 	block.Name = `{entry.t}_{key}`
 	block:SetAttribute("Cell", key)
 	block:SetAttribute("BlockType", entry.t)
-	block:PivotTo(ship.Root.CFrame * ShipGrid.CellToCFrame(entry.x, entry.y, entry.z, entry.r or 0))
+	local blockCF = ship.Root.CFrame * ShipGrid.CellToCFrame(entry.x, entry.y, entry.z, entry.r or 0)
+	block:PivotTo(blockCF)
 	for _, d in block:GetDescendants() do
 		if d:IsA("BasePart") then
 			d.Anchored = false
 			d.Massless = true
-			local weld = Instance.new("WeldConstraint")
-			weld.Part0 = ship.Root
-			weld.Part1 = d
-			weld.Parent = d
+			local pivot = d:GetAttribute("OarPivot")
+			if typeof(pivot) == "Vector3" then
+				-- Animated oar: a joint at the oarlock; OarController sets its Transform
+				local pivotCF = blockCF * CFrame.new(pivot)
+				local joint = Instance.new("Motor6D")
+				joint.Name = "OarJoint"
+				joint.Part0 = ship.Root
+				joint.Part1 = d
+				joint.C0 = ship.Root.CFrame:ToObjectSpace(pivotCF)
+				joint.C1 = d.CFrame:ToObjectSpace(pivotCF)
+				joint.Parent = d
+			else
+				local weld = Instance.new("WeldConstraint")
+				weld.Part0 = ship.Root
+				weld.Part1 = d
+				weld.Parent = d
+			end
 		end
 	end
 	block.Parent = ship.Model

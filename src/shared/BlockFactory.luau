@@ -301,14 +301,18 @@ builders.Oars = function(m, _opts, col)
 	addPart(m, "Oarlock", Vector3.new(0.5, 0.6, 0.5), CFrame.new(0, -H + 0.3, -H + 0.25), Palette.IronDark, { Decor = true, Material = M.Metal })
 	local handle = Vector3.new(0, -H + 1.6, 0.4)
 	local blade = Vector3.new(0, -H - 2.6, -H - 4.2)
-	addPart(m, "Oar", Vector3.new(0.25, 0.25, (blade - handle).Magnitude), CFrame.lookAt((handle + blade) / 2, blade), Palette.WoodLight, {
+	local oar = addPart(m, "Oar", Vector3.new(0.25, 0.25, (blade - handle).Magnitude), CFrame.lookAt((handle + blade) / 2, blade), Palette.WoodLight, {
 		Decor = true,
 		Material = M.Wood,
 	})
-	addPart(m, "Blade", Vector3.new(0.12, 0.9, 1.8), CFrame.lookAt(blade, blade + (blade - handle).Unit), Palette.WoodLight, {
+	local bladePart = addPart(m, "Blade", Vector3.new(0.12, 0.9, 1.8), CFrame.lookAt(blade, blade + (blade - handle).Unit), Palette.WoodLight, {
 		Decor = true,
 		Material = M.Wood,
 	})
+	-- Ships join these with a Motor6D around the oarlock so clients can animate the stroke
+	for _, part in { oar, bladePart } do
+		part:SetAttribute("OarPivot", Vector3.new(0, -H + 0.3, -H + 0.25))
+	end
 end
 
 builders.DieselMotor = function(m)

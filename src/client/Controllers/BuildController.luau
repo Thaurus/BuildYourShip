@@ -1,6 +1,11 @@
 -- Build mode: a hotbar of blocks, a ghost preview snapped to the ship grid,
 -- and click-to-place / delete. The server re-validates every action.
+--
+-- Controls: mouse click / tap places; on a gamepad you aim with the screen
+-- centre (crosshair) and place with R2. Rotate, delete mode and block cycling
+-- have keys, gamepad buttons and on-screen touch buttons.
 
+local ContextActionService = game:GetService("ContextActionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -29,6 +34,7 @@ function BuildController.Init(ctx)
 	local rotation = 0
 	local deleteMode = false
 	local busy = false
+	local usingGamepad = UserInputService.GamepadEnabled and not UserInputService.MouseEnabled
 
 	local ghost: Model? = nil
 	local ghostKey = ""
@@ -248,7 +254,9 @@ function BuildController.Init(ctx)
 		deleteButton.Outline.Thickness = if deleteMode then 3.5 else 2
 		deleteButton.BackgroundColor3 = if deleteMode then C.Yellow else C.Red
 
-		local hints = "<b>Click</b> place · <b>R</b> rotate · <b>X</b> delete · <b>B</b> launch"
+		local hints = if usingGamepad
+			then "<b>R2</b> place · <b>Y</b> rotate · <b>X</b> delete · <b>L1/R1</b> block · <b>D-pad →</b> launch"
+			else "<b>Click</b> place · <b>R</b> rotate · <b>X</b> delete · <b>Z/V</b> block · <b>B</b> launch"
 		if deleteMode then
 			infoLabel.Text = `<b><font color="#A43A30">DELETE MODE</font></b> - click a block to take it back.  {hints}`
 		elseif selected then
@@ -296,6 +304,25 @@ function BuildController.Init(ctx)
 	end
 
 	-- screenPos is given for touch input; otherwise the mouse is used
+	local crosshair = Instance.new("Frame")
+	crosshair.Name = "BuildCrosshair"
+	crosshair.AnchorPoint = Vector2.new(0.5, 0.5)
+	crosshair.Position = UDim2.fromScale(0.5, 0.5)
+	crosshair.Size = UDim2.fromOffset(10, 10)
+	crosshair.BackgroundColor3 = C.White
+	crosshair.Visible = false
+	crosshair.Parent = ctx.Screen
+	UIKit.Corner(crosshair, 5)
+	UIKit.Stroke(crosshair, 2)
+	UserInputService.LastInputTypeChanged:Connect(function(inputType)
+		if inputType.Name:sub(1, 7) == "Gamepad" then
+			usingGamepad = true
+		elseif inputType == Enum.UserInputType.MouseMovement or inputType == Enum.UserInputType.Touch then
+			usingGamepad = false
+		end
+		crosshair.Visible = active and usingGamepad
+	end)
+
 	local function update(screenPos: Vector2?)
 		local data = State.Data
 		local ship, root = shipRoot()
@@ -315,6 +342,9 @@ function BuildController.Init(ctx)
 		local ray
 		if screenPos then
 			ray = camera:ScreenPointToRay(screenPos.X, screenPos.Y)
+		elseif usingGamepad then
+			local centre = camera.ViewportSize / 2
+			ray = camera:ViewportPointToRay(centre.X, centre.Y)
 		else
 			local mouse = UserInputService:GetMouseLocation()
 			ray = camera:ViewportPointToRay(mouse.X, mouse.Y)
@@ -396,6 +426,62 @@ function BuildController.Init(ctx)
 		end
 	end
 
+	local function rotate()
+		rotation = (rotation + 1) % 4
+	end
+
+	local function toggleDelete()
+		deleteMode = not deleteMode
+		refreshBar()
+	end
+
+	local function cycle(step: number)
+		local index = table.find(placeable, selected or "") or 1
+		for _ = 1, #placeable do
+			index = (index - 1 + step) % #placeable + 1
+			if State.Count(placeable[index]) > 0 then
+				break
+			end
+		end
+		selectBlock(placeable[index])
+	end
+
+	-- name -> handler, keys/buttons, touch title, touch position
+	local BUILD_ACTIONS = {
+		BuildPlace = { act, { Enum.KeyCode.ButtonR2 }, nil, nil },
+		BuildRotate = { rotate, { Enum.KeyCode.R, Enum.KeyCode.ButtonY }, "Rotate", UDim2.new(1, -170, 1, -170) },
+		BuildDelete = { toggleDelete, { Enum.KeyCode.X, Enum.KeyCode.ButtonX }, "Delete", UDim2.new(1, -240, 1, -110) },
+		BuildNext = { function()
+			cycle(1)
+		end, { Enum.KeyCode.V, Enum.KeyCode.ButtonR1 }, "Next", UDim2.new(1, -240, 1, -180) },
+		BuildPrevious = { function()
+			cycle(-1)
+		end, { Enum.KeyCode.Z, Enum.KeyCode.ButtonL1 }, nil, nil },
+	}
+
+	local function bindBuildActions()
+		for name, spec in BUILD_ACTIONS do
+			local withTouch = spec[3] ~= nil
+			ContextActionService:BindAction(name, function(_, state)
+				if state ~= Enum.UserInputState.Begin then
+					return Enum.ContextActionResult.Pass
+				end
+				spec[1]()
+				return Enum.ContextActionResult.Sink
+			end, withTouch, table.unpack(spec[2]))
+			if withTouch then
+				ContextActionService:SetTitle(name, spec[3])
+				ContextActionService:SetPosition(name, spec[4])
+			end
+		end
+	end
+
+	local function unbindBuildActions()
+		for name in BUILD_ACTIONS do
+			ContextActionService:UnbindAction(name)
+		end
+	end
+
 	--------------------------------------------------------------------------
 	-- Enter / exit
 	--------------------------------------------------------------------------
@@ -430,6 +516,8 @@ function BuildController.Init(ctx)
 		renderConnection = RunService.RenderStepped:Connect(function()
 			update(nil)
 		end)
+		crosshair.Visible = usingGamepad
+		bindBuildActions()
 		refreshBar()
 	end
 
@@ -437,6 +525,8 @@ function BuildController.Init(ctx)
 		active = false
 		bar.Visible = false
 		checklist.Visible = false
+		crosshair.Visible = false
+		unbindBuildActions()
 		if renderConnection then
 			renderConnection:Disconnect()
 			renderConnection = nil
@@ -472,11 +562,6 @@ function BuildController.Init(ctx)
 				update(Vector2.new(input.Position.X, input.Position.Y))
 			end
 			act()
-		elseif input.KeyCode == Enum.KeyCode.R then
-			rotation = (rotation + 1) % 4
-		elseif input.KeyCode == Enum.KeyCode.X then
-			deleteMode = not deleteMode
-			refreshBar()
 		else
 			local number = input.KeyCode.Value - Enum.KeyCode.One.Value + 1
 			if number >= 1 and number <= 9 and placeable[number] then

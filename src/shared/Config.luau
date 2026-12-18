@@ -5,9 +5,9 @@ local Config = {}
 
 -- World
 Config.SEA_LEVEL = 0
-Config.OCEAN_SIZE = 4400 -- studs, square
+Config.OCEAN_SIZE = 5600 -- studs, square
 Config.OCEAN_DEPTH = 40
-Config.WORLD_RADIUS = 2050 -- ships are gently pushed back beyond this
+Config.WORLD_RADIUS = 2600 -- ships are gently pushed back beyond this
 
 -- Safe zones: no damage within this distance of any island's shore
 Config.ISLAND_SAFE_MARGIN = 150

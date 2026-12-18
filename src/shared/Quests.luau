@@ -190,6 +190,25 @@ Quests.Steps = {
 		Count = 1,
 		Reward = { Gold = 300 },
 	},
+	-- Era 4: motors and the Abyssal Expanse ------------------------------
+	{
+		Title = "Diesel age",
+		Text = "Build an Abyssal Expanse ship: diesel motor, 6 steel waterline plates, 3 keels, 24+ hull, 11+ long.",
+		Event = "ShipTier",
+		Item = "4",
+		Count = 1,
+		Target = "ship",
+		Reward = { Gold = 600 },
+	},
+	{
+		Title = "Into the abyss",
+		Text = "Cross the Abyssal Expanse and moor at Pearl Reach. Black pearls sell for a fortune at home!",
+		Event = "Dock",
+		Item = "PearlReach",
+		Count = 1,
+		Target = "dock:PearlReach",
+		Reward = { Gold = 600 },
+	},
 	{
 		Title = "Merchant prince",
 		Text = "Earn 5,000 gold from selling crates. Diesel motors and steel hulls await!",

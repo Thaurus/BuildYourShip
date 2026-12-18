@@ -282,7 +282,7 @@ function HUD.Init(ctx)
 		else
 			local zone = Zones.Get(data.Zone or 1)
 			locationLabel.Text = if data.Zone == 1 then `🌊 {zone.Name}` else `🌊 {zone.Name} · beware of pirates`
-			location.BackgroundColor3 = if data.Zone == 3 then C.Purple else C.Blue
+			location.BackgroundColor3 = if data.Zone == 4 then C.Red elseif data.Zone == 3 then C.Purple else C.Blue
 		end
 
 		-- Ship card

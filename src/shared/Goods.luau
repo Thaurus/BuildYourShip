@@ -12,9 +12,10 @@ Goods.Defs = {
 	Spices = { Name = "Spices", Icon = "🌶️", Price = 150, Color = Color3.fromRGB(170, 50, 40) },
 	Furs = { Name = "Furs", Icon = "🧣", Price = 180, Color = Color3.fromRGB(140, 110, 80) },
 	Oil = { Name = "Lamp Oil", Icon = "🛢️", Price = 230, Color = Color3.fromRGB(60, 56, 50) },
+	Pearls = { Name = "Black Pearls", Icon = "🦪", Price = 320, Color = Color3.fromRGB(40, 44, 60) },
 }
 
-Goods.Order = { "Fish", "Fruit", "Pottery", "Coffee", "Tools", "Spices", "Furs", "Oil" }
+Goods.Order = { "Fish", "Fruit", "Pottery", "Coffee", "Tools", "Spices", "Furs", "Oil", "Pearls" }
 
 -- Price multiplier when an island buys a good it does not specifically want
 Goods.NEUTRAL_SELL_FACTOR = 0.5

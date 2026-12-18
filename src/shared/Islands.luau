@@ -25,7 +25,7 @@ Islands.Defs = {
 		Stall = Color3.fromRGB(64, 142, 232),
 		Market = {
 			Sells = { Fish = 0.6, Pottery = 0.65 },
-			Buys = { Spices = 1.5, Tools = 1.4, Furs = 1.3 },
+			Buys = { Spices = 1.5, Tools = 1.4, Furs = 1.3, Pearls = 1.6 },
 		},
 	},
 	PalmCove = {
@@ -110,7 +110,24 @@ Islands.Defs = {
 	},
 }
 
-Islands.Order = { "PortHaven", "PalmCove", "Ironrock", "SpiceAtoll", "Frostpeak", "CinderIsle" }
+Islands.Defs.PearlReach = {
+	Name = "Pearl Reach",
+	Position = Vector3.new(-1900, 0, -1250),
+	Radius = 78,
+	Biome = "Tropical",
+	Zone = 4,
+	Unlocks = 4,
+	Village = "Stone",
+	Resources = { Palm = 10, Bush = 6, Iron = 6 },
+	Trader = { Name = "Diver Ottoline", Shirt = Color3.fromRGB(40, 60, 90), Hat = Color3.fromRGB(230, 230, 240) },
+	Stall = Color3.fromRGB(44, 70, 110),
+	Market = {
+		Sells = { Pearls = 0.6 },
+		Buys = { Oil = 1.6, Furs = 1.5, Tools = 1.6, Coffee = 1.8 },
+	},
+}
+
+Islands.Order = { "PortHaven", "PalmCove", "Ironrock", "SpiceAtoll", "Frostpeak", "CinderIsle", "PearlReach" }
 
 Islands.HOME_PIER_LENGTH = 160
 Islands.PIER_LENGTH = 56
