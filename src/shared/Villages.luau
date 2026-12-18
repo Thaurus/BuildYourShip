@@ -10,7 +10,7 @@
 
 local Villages = {}
 
-Villages.LEVELS = { 0, 100, 350, 900, 2000 } -- XP needed for each level
+Villages.LEVELS = { 0, 60, 300, 800, 1800 } -- XP needed for each level
 Villages.MAX_LEVEL = #Villages.LEVELS
 Villages.SELL_BONUS_PER_LEVEL = 0.05 -- +5% crate price per level above 1
 Villages.STAMINA_PER_LEVEL = 10 -- max stamina per village level gained (all villages)

@@ -56,6 +56,11 @@ this file** ("What is missing" and "What is not working / known issues"):
   (`Zones.Rating(blueprint)`) is the furthest zone it qualifies for; `ShipService`
   pushes ships out of zones above their rating. Items have a `Tier`; players unlock
   tiers by mooring at islands (`Islands.<id>.Unlocks`, `QuestService.Discover`).
+- **Villages & stamina** (`Shared/Villages.luau`, `VillageService`, `StaminaService`):
+  per-player village XP/levels in `profile.Villages`, Elder trades produce `Village = true`
+  materials (never crafted or sold), bulk orders count crates per ship visit
+  (`ship.VisitId`). Stamina lives server-side and replicates as player attributes.
+  `Items.InShop` decides what the Shipwright sells.
 - **Model pivots don't follow physics.** For blocks on a ship use
   `ShipService.CellCFrame(ship, key)` or attachments, not `block:GetPivot()`.
 - Ships: `ship.Captain` is a Player for player ships and nil for pirates
@@ -83,8 +88,10 @@ Features not built yet (roughly by priority):
       ambience and music per zone/drydock. Cannon, explosion and thunder use Roblox's built-in
       Explosion sound; splash, crash, rowing and UI use built-in `rbxasset://sounds/...` files.
       Paste Creator Store audio ids for proper cannon, wave, crash and music sounds.
-- [ ] Gamepad navigation of menus relies on Roblox's default GUI selection; panels
-      have no custom gamepad focus order or button prompts.
+- [ ] Villages don't visibly grow when their level rises (levels are per player, the
+      world is shared); only trades, prices and orders change.
+- [ ] No tools/upgrades for harvesting (better axes/pickaxes would be a natural next grind).
+- [ ] Gamepad menu navigation uses Roblox's default selection (mobile is not a priority).
 - [ ] **Gamepass IDs**: `Config.GAMEPASSES` all have `Id = 0` ("coming soon") until the
       passes are created on the Creator Dashboard.
 - [ ] Villagers only walk between fixed points (no pathfinding, no animations, no dialogue).
@@ -97,7 +104,9 @@ Features not built yet (roughly by priority):
 - [ ] Localisation (e.g. German), developer products, analytics.
 - [ ] Custom meshes/textures (optional; procedural parts are used now).
 
-Done recently: gamepad + touch controls (ContextActionService), animated oars,
+Done recently: village reputation levels, Elder barter trades, village-only materials,
+bulk orders, stamina + sprint + Hearty Stew, shop limited to basics, grind rebalance;
+gamepad + touch controls (ContextActionService), animated oars,
 4th zone (Abyssal Expanse, Pearl Reach, steel dreadnought pirates), CI checks,
 sound system, ramming, safe zones, villages, sea zones with eras and tier unlocks.
 
@@ -143,5 +152,14 @@ Nothing below has been confirmed in Studio; these are risks or known gaps.
       guesses and may overlap the jump button or thumbstick on some screens.
 - [ ] Oar animation uses `Motor6D.Transform` on joints inside a physics assembly owned by
       the captain; it should be visual only, but this is unverified.
+- [ ] **Grind pacing is estimated on paper, not playtested.** Assumed rates: ~19 wood,
+      ~21 fiber, ~10 iron ore per minute. Estimates: Open Sea ship ~5-7 min, Far Reaches
+      ship ~10-15 min, Abyssal ship ~30+ min plus village level 3 at Ironrock and Cinder Isle.
+      Tune `Shared/Villages.luau` (LEVELS, trades), recipes in `Items.luau` and
+      `Config.HARVEST_STAMINA` after real play.
+- [ ] Sprinting is client-driven: the client reports when it sprints, so an exploiter could
+      sprint without draining stamina (harvest costs are enforced on the server).
+- [ ] The Village Elder stands at a fixed offset from the well and may clip into barrels.
+- [ ] Old saves: village orders in progress reset to 0 on rejoin by design.
 - [ ] The ocean is now 5600 studs wide; generating that much terrain water may make
       server start noticeably slower.

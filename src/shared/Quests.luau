@@ -228,10 +228,10 @@ Quests.Steps = {
 	-- Era 4: motors and the Abyssal Expanse ------------------------------
 	{
 		Title = "Man of steel",
-		Text = "Reach village level 3 at Ironrock and trade for Steel Ingots (you'll need about 16).",
+		Text = "Reach village level 3 at Ironrock and trade for 20 Steel Ingots (motor + steel hull).",
 		Event = "VillageTrade",
 		Item = "SteelIngot",
-		Count = 16,
+		Count = 20,
 		Target = "elder:Ironrock",
 		Reward = { Gold = 300 },
 	},

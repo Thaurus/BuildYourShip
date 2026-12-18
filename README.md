@@ -56,6 +56,29 @@ Frostpeak / Cinder Isle unlock diesel motors and steel hulls.
 | Build: place | click | R2 (crosshair) | tap |
 | Build: rotate / delete / next block | R / X / Z,V | Y / X / L1,R1 | buttons |
 
+### Villages, trading and the grind
+Every village has a **Village Elder** by the well. Your reputation with each
+village (level 1-5, per player, saved) grows by selling crates to the island's
+trader, trading with the Elder and filling **bulk orders**.
+
+- **Elder trades** turn materials you gathered into **village-only materials**:
+  Pitch (Port Haven, Frostpeak, Palm Cove), Heavy Canvas (Palm Cove), Brass Fittings
+  (Spice Atoll, Cinder Isle), Steel Ingots (Ironrock, Pearl Reach, Frostpeak) and
+  Engine Parts (Cinder Isle, Pearl Reach). Keels, iron/steel hulls, big sails,
+  cannons, steam engines and diesel motors all need them. Higher levels unlock
+  more and better trades.
+- **Bulk orders** ask for N crates of one wanted good sold in a single visit:
+  2, 4, 8, 12, 16 crates by village level. Big orders need a big cargo ship.
+- Each level above 1 adds +5% to crate prices there and +10 max stamina.
+- The Shipwright only sells raw resources, basic materials and rowing-era parts.
+
+**Stamina:** harvesting costs stamina (wood 10, fiber 6, ore 16), sprinting
+(Shift) drains it, and it regenerates after a short pause, three times faster by a
+village well. Hearty Stew (an Elder trade) restores 60.
+
+Rough grind targets: Open Sea ship ~5-7 min, Far Reaches ~10-15 min, Abyssal
+Expanse ~30+ min of gathering and trading.
+
 ### Villages, safe zones, ramming and sound
 - Every island has a village in its own style (harbour plaster, tropical stilt
   huts, stone cottages, snowy log cabins, basalt houses), a plaza with a well,
