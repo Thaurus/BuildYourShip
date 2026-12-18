@@ -9,10 +9,11 @@
 --             "trader:<IslandId>"    that island's trader
 --             "dock:<IslandId>"      that island's pier
 --             "shipwright"           Bosun Bertha in Port Haven
+--             "elder:<IslandId>"     that island's Village Elder
 --             "ship"                 your own ship
 --
--- "ShipTier" and "Discover" steps complete when the reported number is at
--- least the step's Item (ship zone rating / unlocked technology tier).
+-- "ShipTier", "Discover" and "VillageLevel" steps complete when the reported
+-- number is at least the step's Item (zone rating / tech tier / village level).
 
 local Quests = {}
 
@@ -105,7 +106,32 @@ Quests.Steps = {
 		Target = "trader:PalmCove",
 		Reward = { Gold = 40 },
 	},
+	{
+		Title = "Village elder",
+		Text = "Find the Village Elder at the well in Palm Cove's village and make a trade.",
+		Event = "VillageTrade",
+		Count = 1,
+		Target = "elder:PalmCove",
+		Reward = { Gold = 30 },
+	},
 	-- Era 2: sailing the Open Sea ------------------------------------------
+	{
+		Title = "A good reputation",
+		Text = "Reach village level 2 anywhere: sell crates to the trader, trade with the Elder, fill bulk orders.",
+		Event = "VillageLevel",
+		Item = "2",
+		Count = 1,
+		Reward = { Gold = 60 },
+	},
+	{
+		Title = "Pitch black",
+		Text = "Keels need Pitch. Reach level 2 with Port Haven's village and trade for Pitch at its Elder.",
+		Event = "VillageTrade",
+		Item = "Pitch",
+		Count = 1,
+		Target = "elder:PortHaven",
+		Reward = { Gold = 40 },
+	},
 	{
 		Title = "Canvas and rope",
 		Text = "Sailing is unlocked! Craft or buy a Small Sail.",
@@ -143,7 +169,7 @@ Quests.Steps = {
 	},
 	{
 		Title = "Gunsmith",
-		Text = "Craft a Cannon (3 Iron Ingots + 2 Planks).",
+		Text = "Craft a Cannon (3 Iron Ingots, 2 Planks and Brass Fittings from Spice Atoll's Elder).",
 		Event = "Craft",
 		Item = "Cannon",
 		Count = 1,
@@ -174,6 +200,15 @@ Quests.Steps = {
 	},
 	-- Era 3: steam and the Far Reaches -------------------------------------
 	{
+		Title = "Brass monkey",
+		Text = "Steam engines need Brass Fittings. Trade for 2 at Spice Atoll's (or Cinder Isle's) Elder.",
+		Event = "VillageTrade",
+		Item = "BrassFittings",
+		Count = 2,
+		Target = "elder:SpiceAtoll",
+		Reward = { Gold = 80 },
+	},
+	{
 		Title = "Full steam ahead",
 		Text = "Steam is unlocked! Build a Far Reaches ship: engine, 4 iron waterline plates, 2 keels, 16+ hull, 9+ long.",
 		Event = "ShipTier",
@@ -191,6 +226,24 @@ Quests.Steps = {
 		Reward = { Gold = 300 },
 	},
 	-- Era 4: motors and the Abyssal Expanse ------------------------------
+	{
+		Title = "Man of steel",
+		Text = "Reach village level 3 at Ironrock and trade for Steel Ingots (you'll need about 16).",
+		Event = "VillageTrade",
+		Item = "SteelIngot",
+		Count = 16,
+		Target = "elder:Ironrock",
+		Reward = { Gold = 300 },
+	},
+	{
+		Title = "Engine room",
+		Text = "Reach village level 3 at Cinder Isle and trade for 2 Engine Parts.",
+		Event = "VillageTrade",
+		Item = "EngineParts",
+		Count = 2,
+		Target = "elder:CinderIsle",
+		Reward = { Gold = 300 },
+	},
 	{
 		Title = "Diesel age",
 		Text = "Build an Abyssal Expanse ship: diesel motor, 6 steel waterline plates, 3 keels, 24+ hull, 11+ long.",

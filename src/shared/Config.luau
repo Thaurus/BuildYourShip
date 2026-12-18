@@ -75,6 +75,15 @@ Config.STORM_INTERVAL = { 180, 360 }
 -- Crew
 Config.MAX_CREW = 4 -- members besides the captain
 
+-- Stamina
+Config.STAMINA_MAX = 100 -- plus village level bonuses (Shared/Villages)
+Config.STAMINA_REGEN = 6 -- per second, after a short pause
+Config.STAMINA_REGEN_DELAY = 1.5
+Config.STAMINA_REST_MULTIPLIER = 3 -- near a village well
+Config.STAMINA_SPRINT_DRAIN = 14 -- per second
+Config.SPRINT_WALKSPEED = 25
+Config.HARVEST_STAMINA = { Wood = 10, Fiber = 6, Iron = 16 }
+
 -- Economy
 Config.STARTING_GOLD = 150
 Config.HARVEST_REGROW = 25

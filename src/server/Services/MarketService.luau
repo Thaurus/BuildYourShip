@@ -136,7 +136,7 @@ function MarketService.SellCarried(player: Player, islandId: string)
 	end
 	local record = S.CargoService.TakeCarried(player)
 	local good = Goods.Get(record.Good)
-	local price = sellPrice(islandId, record.Good)
+	local price = math.floor(sellPrice(islandId, record.Good) * S.VillageService.SellBonus(player, islandId))
 	local p = pressure[islandId][record.Good]
 	p.sell = math.min(MAX_PRESSURE, p.sell + PRESSURE_PER_CRATE)
 
@@ -164,6 +164,7 @@ function MarketService.SellCarried(player: Player, islandId: string)
 		end
 	end
 	S.QuestService.Fire(player, "SellCrate", record.Good)
+	S.VillageService.OnCrateSold(player, islandId, record.Good, price)
 end
 
 function MarketService.Start()

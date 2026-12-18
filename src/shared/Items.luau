@@ -10,6 +10,8 @@
 --              "Keel"    only the row below the waterline, directly under a hull block
 --              "Mounted" on deck (row 1+), needs a block directly underneath
 --   Fixed      always faces the bow (rotation is ignored)
+--   Village    true for materials only obtainable through village trades (Shared/Villages)
+--   Consumable stamina restored when used (tools only)
 --   Tier       technology era needed to craft or buy it (1 rowing, 2 sail, 3 steam, 4 motor);
 --              higher tiers unlock by discovering islands in further zones (see Islands.Unlocks)
 
@@ -49,7 +51,52 @@ Items.Defs = {
 		Description = "Ammunition. Every shot uses one.",
 	},
 
+	-- Village materials: only from village trades, never crafted or sold ------
+	Pitch = {
+		Name = "Pitch",
+		Icon = "🫙",
+		Kind = "Material",
+		Village = true,
+		Description = "Sticky tar for caulking. Port Haven's village trades it.",
+	},
+	Canvas = {
+		Name = "Heavy Canvas",
+		Icon = "🏳️",
+		Kind = "Material",
+		Village = true,
+		Description = "Storm-proof canvas for big sails. Woven in Palm Cove.",
+	},
+	BrassFittings = {
+		Name = "Brass Fittings",
+		Icon = "🔔",
+		Kind = "Material",
+		Village = true,
+		Description = "Valves and fittings for engines and cannons. Spice Atoll's speciality.",
+	},
+	SteelIngot = {
+		Name = "Steel Ingot",
+		Icon = "🔗",
+		Kind = "Material",
+		Village = true,
+		Description = "Hard steel from the forges of Ironrock and Pearl Reach.",
+	},
+	EngineParts = {
+		Name = "Engine Parts",
+		Icon = "🔧",
+		Kind = "Material",
+		Village = true,
+		Description = "Precision parts for motors. Only Cinder Isle can make them.",
+	},
+
 	-- Tools ----------------------------------------------------------------
+	HeartyStew = {
+		Name = "Hearty Stew",
+		Icon = "🍲",
+		Kind = "Tool",
+		Village = true,
+		Consumable = 60,
+		Description = "Restores 60 stamina. Villagers cook it for you.",
+	},
 	RepairKit = {
 		Name = "Repair Kit",
 		Icon = "🧰",
@@ -100,7 +147,7 @@ Items.Defs = {
 		Placement = "Keel",
 		Fixed = true,
 		Price = 55,
-		Recipe = { Plank = 2, IronIngot = 1 },
+		Recipe = { Plank = 2, Pitch = 1, IronIngot = 1 },
 		Stats = { Mass = 4, Buoyancy = 3, HP = 8, Stability = 1 },
 		Description = "Goes under the hull. Calmer in storms, takes less storm damage.",
 	},
@@ -111,7 +158,7 @@ Items.Defs = {
 		Kind = "Block",
 		Placement = "Hull",
 		Price = 90,
-		Recipe = { IronIngot = 2, Plank = 1 },
+		Recipe = { IronIngot = 3, Pitch = 1 },
 		Stats = { Mass = 5, Buoyancy = 18, HP = 25 },
 		Description = "Armoured plating. Heavy, but floats a lot and shrugs off cannonballs.",
 	},
@@ -156,7 +203,7 @@ Items.Defs = {
 		Kind = "Block",
 		Placement = "Mounted",
 		Price = 220,
-		Recipe = { Plank = 6, Cloth = 8, Rope = 4, IronIngot = 1 },
+		Recipe = { Plank = 6, Canvas = 4, Rope = 4, IronIngot = 1 },
 		Stats = { Mass = 4, Thrust = 95, HP = 6 },
 		Cells = { { 0, 0, 0 }, { 0, 1, 0 }, { 0, 2, 0 }, { 0, 3, 0 } },
 		Description = "Two big square sails on a tall mast. +95 thrust.",
@@ -168,7 +215,7 @@ Items.Defs = {
 		Kind = "Block",
 		Placement = "Mounted",
 		Price = 600,
-		Recipe = { IronIngot = 8, Plank = 4, Rope = 2 },
+		Recipe = { IronIngot = 8, BrassFittings = 2, Plank = 4 },
 		Stats = { Mass = 10, Thrust = 180, HP = 15 },
 		Cells = { { 0, 0, 0 }, { 0, 1, 0 } },
 		Description = "Chuff chuff! A huge +180 thrust, but heavy.",
@@ -191,7 +238,7 @@ Items.Defs = {
 		Placement = "Hull",
 		Fixed = true,
 		Price = 140,
-		Recipe = { IronIngot = 3, Plank = 2 },
+		Recipe = { IronIngot = 3, Pitch = 1, Plank = 2 },
 		Stats = { Mass = 5, Buoyancy = 8, HP = 20, Ram = 1 },
 		Description = "An iron-shod bow. Counts as a bow; rams deal 3x damage and hurt you less.",
 	},
@@ -202,7 +249,7 @@ Items.Defs = {
 		Kind = "Block",
 		Placement = "Mounted",
 		Price = 1400,
-		Recipe = { IronIngot = 10, Rope = 2, Plank = 2 },
+		Recipe = { SteelIngot = 4, EngineParts = 2, BrassFittings = 2 },
 		Stats = { Mass = 7, Thrust = 260, HP = 15 },
 		Description = "Modern power: +260 thrust in a compact, lighter block.",
 	},
@@ -213,7 +260,7 @@ Items.Defs = {
 		Kind = "Block",
 		Placement = "Hull",
 		Price = 200,
-		Recipe = { IronIngot = 4 },
+		Recipe = { SteelIngot = 2, Pitch = 1 },
 		Stats = { Mass = 5, Buoyancy = 22, HP = 40 },
 		Description = "Welded steel plating. The toughest, most buoyant hull.",
 	},
@@ -235,7 +282,7 @@ Items.Defs = {
 		Kind = "Block",
 		Placement = "Mounted",
 		Price = 160,
-		Recipe = { IronIngot = 3, Plank = 2 },
+		Recipe = { IronIngot = 3, Plank = 2, BrassFittings = 1 },
 		Stats = { Mass = 3, HP = 6 },
 		Description = "Rotate it to face the side. Crew can man it, or the captain fires a broadside [F].",
 	},
@@ -292,7 +339,13 @@ Items.Order = {
 	"Cloth",
 	"IronIngot",
 	"Cannonball",
+	"Pitch",
+	"Canvas",
+	"BrassFittings",
+	"SteelIngot",
+	"EngineParts",
 	"RepairKit",
+	"HeartyStew",
 	"WoodHull",
 	"Bow",
 	"Stern",
@@ -338,6 +391,13 @@ end
 function Items.IsBlock(id: string): boolean
 	local def = Items.Defs[id]
 	return def ~= nil and def.Kind == "Block"
+end
+
+-- The Shipwright only sells raw resources, basic materials and rowing-era parts;
+-- everything better has to be gathered, crafted or traded for.
+function Items.InShop(id: string): boolean
+	local def = Items.Defs[id]
+	return def ~= nil and not def.Hidden and not def.Village and def.Tier <= 1 and def.Price ~= nil
 end
 
 function Items.Placeable(): { string }

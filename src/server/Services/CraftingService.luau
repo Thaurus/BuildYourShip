@@ -85,8 +85,11 @@ end
 function CraftingService.Buy(player: Player, id: any, amount: any)
 	local def = type(id) == "string" and Items.Get(id)
 	amount = validAmount(amount)
-	if not def or def.Hidden or not amount then
+	if not def or not amount then
 		return { ok = false, msg = "Not for sale." }
+	end
+	if not Items.InShop(id) then
+		return { ok = false, msg = `{def.Name} isn't sold. Gather, craft or trade for it!` }
 	end
 	if not nearShipwright(player) then
 		return { ok = false, msg = "Visit a shipwright (every village and drydock has one) to shop." }

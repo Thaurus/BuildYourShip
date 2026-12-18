@@ -17,7 +17,7 @@ function ShopPanel.Init(ctx)
 	local panel = UIKit.Panel(ctx.Screen, "Shipwright", UDim2.fromOffset(680, 500), C.Red)
 
 	UIKit.Label({
-		Text = "\"Short on timber, captain? I've got everything a ship needs... for a price!\"",
+		Text = "\"Short on timber, captain? I've got everything a ship needs... for a price! Fancy parts? Those you'll have to make yourself.\"",
 		TextSize = 15,
 		TextColor3 = Color3.fromRGB(110, 100, 90),
 		Size = UDim2.new(1, 0, 0, 36),
@@ -38,7 +38,7 @@ function ShopPanel.Init(ctx)
 		UIKit.Clear(list)
 		for order, id in Items.Order do
 			local def = Items.Get(id)
-			if not def.Hidden then
+			if Items.InShop(id) then
 				local card = UIKit.Card({ Color = C.White, Size = UDim2.new(1, 0, 0, 62), LayoutOrder = order, Parent = list })
 				UIKit.Label({
 					Text = def.Icon,

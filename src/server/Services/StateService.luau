@@ -65,6 +65,7 @@ function StateService.Send(player: Player)
 		},
 		Carrying = carried and carried.Good,
 		Tier = profile.Tier,
+		Villages = S.VillageService.XPTable(player),
 		Discovered = profile.Discovered,
 		Rating = rating,
 		NextZone = nextZone,

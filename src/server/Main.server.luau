@@ -25,6 +25,8 @@ local services = {
 	CombatService = require(Services.CombatService),
 	StormService = require(Services.StormService),
 	PirateService = require(Services.PirateService),
+	VillageService = require(Services.VillageService),
+	StaminaService = require(Services.StaminaService),
 }
 
 for _, service in services do
@@ -48,6 +50,8 @@ local START_ORDER = {
 	"CombatService",
 	"StormService",
 	"PirateService",
+	"VillageService",
+	"StaminaService",
 }
 for _, name in START_ORDER do
 	services[name].Start()
@@ -74,6 +78,7 @@ local function onPlayerAdded(player: Player)
 	end)
 	player:LoadCharacterAsync()
 
+	services.StaminaService.Refresh(player)
 	services.ShipService.SpawnPlayerShip(player)
 	services.StateService.Push(player)
 	if not profile.SeenTutorial then

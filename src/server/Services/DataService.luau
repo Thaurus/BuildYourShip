@@ -9,6 +9,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
 local Items = require(Shared.Items)
 local Goods = require(Shared.Goods)
+local Islands = require(Shared.Islands)
 local ShipGrid = require(Shared.ShipGrid)
 
 local DataService = {}
@@ -37,6 +38,7 @@ local function defaultProfile()
 		Quest = { Step = 1, Progress = 0 },
 		Tier = 1, -- highest technology era unlocked
 		Discovered = { PortHaven = true }, -- islands this player has moored at
+		Villages = {}, -- [islandId] = { XP = n, Order = {...}? } village reputation
 		SeenTutorial = false,
 	}
 end
@@ -91,6 +93,24 @@ local function sanitize(raw)
 	profile.SeenTutorial = raw.SeenTutorial == true
 	if type(raw.Tier) == "number" then
 		profile.Tier = math.clamp(math.floor(raw.Tier), 1, 4)
+	end
+	if type(raw.Villages) == "table" then
+		for id, village in raw.Villages do
+			if Islands.Get(id) and type(village) == "table" and type(village.XP) == "number" then
+				local clean = { XP = math.max(0, math.floor(village.XP)) }
+				local order = village.Order
+				if type(order) == "table" and Goods.Get(order.Good) and type(order.Count) == "number" then
+					clean.Order = {
+						Good = order.Good,
+						Count = order.Count,
+						Progress = 0, -- orders must be filled in one visit
+						Gold = tonumber(order.Gold) or 0,
+						XP = tonumber(order.XP) or 0,
+					}
+				end
+				profile.Villages[id] = clean
+			end
+		end
 	end
 	if type(raw.Discovered) == "table" then
 		for id, value in raw.Discovered do

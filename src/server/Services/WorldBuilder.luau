@@ -878,6 +878,7 @@ local function makeVillage(folder, def, rng: Random, plaza: Vector3, block)
 		Material = M.Cobblestone,
 	})
 	local well = newModel(village, "Well")
+	CollectionService:AddTag(well, "VillageWell") -- resting here regenerates stamina faster
 	vcyl(well, "Ring", centre + Vector3.new(0, 1.4, 0), 2.6, 4.4, Palette.Stone, { Material = M.Cobblestone })
 	vcyl(well, "Water", centre + Vector3.new(0, 2.4, 0), 0.3, 3.4, Palette.Water, { Material = M.Glass, Transparency = 0.3 })
 	for _, x in { -1.9, 1.9 } do
@@ -952,6 +953,15 @@ local function makeVillage(folder, def, rng: Random, plaza: Vector3, block)
 		addPrompt(torso, "Shop", "Shipwright")
 		CollectionService:AddTag(npc, "Shipwright")
 		newPart(village, { Name = "Workbench", Size = Vector3.new(4, 2.6, 2), CFrame = CFrame.lookAt(feet, Vector3.new(centre.X, y, centre.Z)) * CFrame.new(0, 1.3, -2.5), Color = Palette.Wood })
+	end
+
+	-- The Village Elder runs trades and bulk orders, standing by the well
+	do
+		local feet = centre + Vector3.new(4.5, 0.2, 3)
+		local elder, torso = makeNPC(village, `Elder {VILLAGER_NAMES[rng:NextInteger(1, #VILLAGER_NAMES)]}`, "🏡 Village Elder", CFrame.lookAt(feet, feet + Vector3.new(0, 0, -1)), Color3.fromRGB(110, 76, 128), Palette.Cream)
+		elder:SetAttribute("IslandId", def.Id)
+		addPrompt(torso, "Village", "Village Elder")
+		CollectionService:AddTag(elder, "VillageElder")
 	end
 
 	-- Villagers wander between the well and their front doors

@@ -119,6 +119,12 @@ function QuestController.Init(ctx)
 					return npc:GetPivot().Position + Vector3.new(0, 4, 0)
 				end
 			end
+		elseif kind == "elder" then
+			for _, npc in CollectionService:GetTagged("VillageElder") do
+				if npc:GetAttribute("IslandId") == arg and npc:IsA("Model") then
+					return npc:GetPivot().Position + Vector3.new(0, 4, 0)
+				end
+			end
 		elseif kind == "shipwright" then
 			for _, npc in CollectionService:GetTagged("Shipwright") do
 				if npc:IsA("Model") then

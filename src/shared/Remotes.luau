@@ -14,6 +14,8 @@ local EVENTS = {
 	"Effect", -- S -> C: one-shot visual effect (explosion, splash, muzzle flash)
 	"TutorialDone", -- C -> S: player closed the welcome card
 	"HelmInput", -- C -> S: throttle / steer while at the helm
+	"SprintState", -- C -> S: started / stopped sprinting
+	"OpenVillage", -- S -> C: Village Elder prompt used
 }
 
 local FUNCTIONS = {
@@ -31,6 +33,9 @@ local FUNCTIONS = {
 	"FireBroadside",
 	"CrewAction",
 	"BuyGamepass",
+	"GetVillage",
+	"VillageTrade",
+	"UseItem",
 }
 
 local Remotes = {}

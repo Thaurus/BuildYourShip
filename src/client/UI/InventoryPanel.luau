@@ -133,15 +133,34 @@ function InventoryPanel.Init(ctx)
 					Size = UDim2.fromScale(1, 1),
 					Parent = badge,
 				})
-				UIKit.Label({
-					Text = def.Kind,
-					TextSize = 12,
-					TextColor3 = KIND_COLORS[def.Kind] or C.Blue,
-					TextXAlignment = Enum.TextXAlignment.Center,
-					Size = UDim2.new(1, 0, 0, 16),
-					Position = UDim2.fromOffset(0, 72),
-					Parent = card,
-				})
+				if def.Kind == "Tool" then
+					UIKit.Button({
+						Text = "Use",
+						Color = C.Green,
+						TextSize = 13,
+						Size = UDim2.new(1, -40, 0, 20),
+						Position = UDim2.new(0.5, 0, 0, 70),
+						AnchorPoint = Vector2.new(0.5, 0),
+						Parent = card,
+						OnClick = function()
+							if id == "RepairKit" then
+								ctx.Invoke("RepairShip")
+							else
+								ctx.Invoke("UseItem", id)
+							end
+						end,
+					})
+				else
+					UIKit.Label({
+						Text = if def.Village then "Village" else def.Kind,
+						TextSize = 12,
+						TextColor3 = if def.Village then C.Purple else (KIND_COLORS[def.Kind] or C.Blue),
+						TextXAlignment = Enum.TextXAlignment.Center,
+						Size = UDim2.new(1, 0, 0, 16),
+						Position = UDim2.fromOffset(0, 72),
+						Parent = card,
+					})
+				end
 			end
 		end
 		if order == 0 then

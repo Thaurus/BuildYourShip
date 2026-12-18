@@ -85,7 +85,7 @@ function QuestService.Fire(player: Player?, event: string, item: string?, amount
 	if not step or step.Event ~= event then
 		return
 	end
-	if event == "ShipTier" or event == "Discover" then
+	if event == "ShipTier" or event == "Discover" or event == "VillageLevel" then
 		-- Numeric steps: reaching a higher number also counts
 		if (tonumber(item) or 0) < (tonumber(step.Item) or 0) then
 			return

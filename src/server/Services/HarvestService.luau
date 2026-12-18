@@ -10,7 +10,7 @@ local Config = require(Shared.Config)
 local Items = require(Shared.Items)
 
 local HarvestService = {}
-local InventoryService, StateService, DataService, QuestService
+local InventoryService, StateService, DataService, QuestService, StaminaService
 
 local NODE_TYPES = {
 	Wood = { Item = "Wood", Min = 2, Max = 3, Action = "Chop", Hold = 1.0 },
@@ -25,6 +25,7 @@ function HarvestService.Init(services)
 	StateService = services.StateService
 	DataService = services.DataService
 	QuestService = services.QuestService
+	StaminaService = services.StaminaService
 end
 
 local function setYieldVisible(node: Model, visible: boolean)
@@ -68,6 +69,11 @@ local function setupNode(node: Instance)
 
 	prompt.Triggered:Connect(function(player)
 		if node:GetAttribute("Depleted") then
+			return
+		end
+		local cost = Config.HARVEST_STAMINA[node:GetAttribute("Resource")] or 8
+		if not StaminaService.Spend(player, cost) then
+			StateService.Notify(player, "😮‍💨 Too tired! Rest a moment, eat a Hearty Stew or sit by a village well.", "bad")
 			return
 		end
 		node:SetAttribute("Depleted", true)

@@ -1101,6 +1101,7 @@ local function slowUpdate()
 			local docked = if ship.Building then "PortHaven" else Islands.FindDocked(ship.Root.Position)
 			if docked ~= ship.DockedAt then
 				ship.DockedAt = docked
+				ship.VisitId = (ship.VisitId or 0) + 1 -- bulk orders count per visit
 				if docked and not ship.Building then
 					S.StateService.Notify(ship.Captain, `⚓ Moored at {Islands.Get(docked).Name}`, "info")
 					S.QuestService.Fire(ship.Captain, "Dock", docked)
